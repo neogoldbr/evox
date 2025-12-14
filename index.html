@@ -101,6 +101,10 @@
       border-color:rgba(52,211,153,.35);
       background: linear-gradient(135deg, rgba(52,211,153,.18), rgba(110,231,255,.12));
     }
+    .btn.link{
+      border-color:rgba(110,231,255,.22);
+      background: rgba(110,231,255,.08);
+    }
     .hero{
       padding:54px 0 10px;
     }
@@ -146,7 +150,7 @@
       font-size:16px;
       line-height:1.55;
       color:var(--muted);
-      max-width: 54ch;
+      max-width: 60ch;
     }
     .heroActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
     .trust{
@@ -182,7 +186,6 @@
       position:absolute; inset:-80px -80px auto auto;
       width:220px; height:220px;
       background: radial-gradient(circle at 30% 30%, rgba(110,231,255,.35), transparent 60%);
-      filter: blur(0px);
       transform: rotate(18deg);
     }
     .mockTop{
@@ -246,7 +249,7 @@
       font-size:26px;
       letter-spacing:-.6px;
     }
-    .lead{margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:70ch}
+    .lead{margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:78ch}
     .grid3{
       display:grid; grid-template-columns: repeat(3, 1fr);
       gap:12px;
@@ -445,12 +448,12 @@
 <body>
   <!-- CONFIGURAÇÕES RÁPIDAS -->
   <script>
-    // ✅ Troque aqui para o seu WhatsApp (DDI+DDD+numero, sem espaços)
-    const WHATSAPP_NUMBER = "5599999999999"; // exemplo: 5598991234567
-    const CITY_NAME = "Sua Cidade";
+    // ✅ AJUSTE AQUI
+    const WHATSAPP_NUMBER = "5599999999999"; // ex: 5598991234567
+    const CITY_NAME = "Zé Doca - MA";
     const PARTNER_PHARMACY = "Farmácia Credenciada EVOX";
+    const APP_URL = "https://neogoldbr.github.io/evox/"; // depois troque para a Loja (Vercel) ex: https://app-evox.vercel.app
 
-    // Mensagens padrão
     const MSG_CLIENTE = "Quero entrar no EVOX (Fundadores). Me explique os planos e como funciona na minha cidade.";
     const MSG_FARMACIA = "Quero credenciar minha farmácia como Centro EVOX. Me envie o pitch, metas e contrato.";
 
@@ -462,6 +465,7 @@
       document.querySelectorAll("[data-pharmacy]").forEach(el => el.textContent = PARTNER_PHARMACY);
       document.querySelectorAll("[data-wa-cliente]").forEach(el => el.href = waLink(MSG_CLIENTE));
       document.querySelectorAll("[data-wa-farmacia]").forEach(el => el.href = waLink(MSG_FARMACIA));
+      document.querySelectorAll("[data-app-url]").forEach(el => el.href = APP_URL);
     }
     document.addEventListener("DOMContentLoaded", setCityText);
   </script>
@@ -496,18 +500,18 @@
       <div class="container">
         <div class="heroGrid">
           <div class="card heroLeft">
-            <div class="kicker"><span class="dot"></span> Fundadores EVOX em <strong data-city>Sua Cidade</strong> (vagas limitadas)</div>
+            <div class="kicker"><span class="dot"></span> Fundadores EVOX em <strong data-city></strong> (vagas limitadas)</div>
 
             <h1>Assine. Economize. Evolua.</h1>
             <p class="sub">
               O <strong>EVOX</strong> é um clube de assinatura que libera seu <strong>poder de compra mensal</strong>.
               Você compra com <strong>preço EVOX</strong> dentro de um limite, acompanha sua economia no app e retira na
-              <strong data-pharmacy>Farmácia Credenciada EVOX</strong>.
+              <strong data-pharmacy></strong>.
             </p>
 
             <div class="heroActions">
               <a class="btn primary" data-wa-cliente href="#">Entrar agora (WhatsApp)</a>
-              <a class="btn" href="#planos">Ver planos</a>
+              <a class="btn link" data-app-url href="#">Abrir a Loja EVOX</a>
               <a class="btn good" href="#como-funciona">Como funciona</a>
             </div>
 
@@ -515,7 +519,7 @@
               <span class="pill"><span class="ico"></span> Economia visível no extrato</span>
               <span class="pill"><span class="ico"></span> Limite renovado todo mês</span>
               <span class="pill"><span class="ico"></span> Retirada com QR Code</span>
-              <span class="pill"><span class="ico"></span> Sem estoque do EVOX</span>
+              <span class="pill"><span class="ico"></span> Painel da farmácia</span>
             </div>
           </div>
 
@@ -589,7 +593,7 @@
       <div class="container">
         <div class="sectionTitle">
           <h2>O que o EVOX entrega</h2>
-          <p class="lead">Um sistema simples, previsível e escalável: assinatura + limite mensal + retirada na farmácia credenciada.</p>
+          <p class="lead">Assinatura + limite mensal + loja + retirada na farmácia credenciada. Simples. Mensurável. Escalável.</p>
         </div>
 
         <div class="grid3">
@@ -602,13 +606,13 @@
           <div class="mini">
             <div class="tag">Controle</div>
             <h3>Limite inteligente</h3>
-            <p>Você sabe exatamente quanto pode comprar no mês. O saldo atualiza a cada pedido, com transparência total.</p>
+            <p>Saldo renova todo mês. Você sabe exatamente quanto pode comprar e controla cada compra.</p>
           </div>
 
           <div class="mini">
             <div class="tag">Praticidade</div>
-            <h3>Retire com QR Code</h3>
-            <p>Compra no app, separa na farmácia, valida o QR Code e leva. Sem confusão, sem demora.</p>
+            <h3>Pedido + retirada</h3>
+            <p>Compra na loja EVOX, o sistema baixa o saldo e você retira com validação/QR na farmácia.</p>
           </div>
         </div>
       </div>
@@ -619,7 +623,7 @@
       <div class="container">
         <div class="sectionTitle">
           <h2>Como funciona</h2>
-          <p class="lead">Em 5 passos. Direto. Do jeito que tem que ser.</p>
+          <p class="lead">Fluxo do MVP (Caminho A): loja virtual com limite e pedido registrado no sistema.</p>
         </div>
 
         <div class="how">
@@ -634,48 +638,47 @@
             <div class="step">
               <div class="num">2</div>
               <div>
-                <h4>Vê preços e saldo</h4>
-                <p>No app você vê preço normal e preço EVOX, além do seu limite mensal disponível.</p>
+                <h4>Loja EVOX</h4>
+                <p>Você pesquisa produtos e vê preço normal vs preço EVOX, e o saldo do mês.</p>
               </div>
             </div>
             <div class="step">
               <div class="num">3</div>
               <div>
-                <h4>Compra no EVOX</h4>
-                <p>Você escolhe os itens e finaliza. O sistema debita do seu limite e gera o pedido.</p>
+                <h4>Pedido</h4>
+                <p>Você faz o pedido. O sistema verifica saldo e debita automaticamente do limite.</p>
               </div>
             </div>
             <div class="step">
               <div class="num">4</div>
               <div>
-                <h4>Retira na farmácia</h4>
-                <p>A farmácia separa. Você valida o QR Code no balcão e retira.</p>
+                <h4>Separação</h4>
+                <p>A farmácia recebe o pedido no painel, separa e marca como pronto.</p>
               </div>
             </div>
             <div class="step">
               <div class="num">5</div>
               <div>
-                <h4>Extrato de economia</h4>
-                <p>Seu saldo atualiza e você acompanha sua economia em tempo real.</p>
+                <h4>Retirada</h4>
+                <p>Você retira na farmácia com validação (QR/ID). O pedido vai para “entregue”.</p>
               </div>
             </div>
           </div>
 
           <div class="card" style="padding:18px">
-            <div class="tag">Mensagem importante</div>
-            <h3 style="margin:0 0 10px">Transparência e regras</h3>
+            <div class="tag">Abrir a Loja</div>
+            <h3 style="margin:0 0 10px">A Loja EVOX é o motor do projeto</h3>
             <p class="lead" style="margin:0 0 12px">
-              O EVOX é uma <strong>plataforma de assinatura e pedido</strong>. A dispensação/entrega ocorre pela farmácia credenciada,
-              seguindo regras sanitárias e exigências de prescrição quando aplicável.
+              Você abre a loja, escolhe produtos, o sistema faz a <strong>baixa do saldo</strong> e gera o pedido para a farmácia.
+              É o MVP ideal para validar rápido.
             </p>
-            <div class="mini" style="margin-top:10px">
-              <h3 style="margin:0 0 6px">Para quem o EVOX é ideal?</h3>
-              <p>Para quem compra com frequência (medicamentos, itens essenciais) e quer previsibilidade de economia todo mês.</p>
-            </div>
             <div class="heroActions" style="margin-top:12px">
-              <a class="btn primary" data-wa-cliente href="#">Quero entrar</a>
-              <a class="btn" href="#faq">Tirar dúvidas</a>
+              <a class="btn primary" data-app-url href="#">Abrir Loja EVOX</a>
+              <a class="btn" data-wa-cliente href="#">Entrar como fundador</a>
             </div>
+            <p class="fine" style="margin-top:10px">
+              * Neste momento, a “Loja EVOX” pode ser hospedada em Vercel com Supabase no backend (recomendado).
+            </p>
           </div>
 
         </div>
@@ -687,7 +690,7 @@
       <div class="container">
         <div class="sectionTitle">
           <h2>Planos EVOX</h2>
-          <p class="lead">Você escolhe o nível. O limite renova todo mês. (Ajuste os limites conforme sua estratégia local.)</p>
+          <p class="lead">Ajuste os limites conforme sua estratégia local. O saldo renova mensalmente com assinatura ativa.</p>
         </div>
 
         <div class="plans">
@@ -697,9 +700,9 @@
             <div class="priceM">R$ 19,90 <small>/mês</small></div>
             <ul>
               <li><span class="check"></span> Limite mensal: <strong>R$ 200</strong> no preço EVOX</li>
-              <li><span class="check"></span> Extrato de economia no app</li>
-              <li><span class="check"></span> Retirada com QR Code</li>
-              <li><span class="check"></span> Suporte via WhatsApp</li>
+              <li><span class="check"></span> Loja EVOX com pesquisa</li>
+              <li><span class="check"></span> Extrato de economia</li>
+              <li><span class="check"></span> Retirada na farmácia</li>
             </ul>
             <a class="btn" data-wa-cliente href="#">Assinar Start</a>
           </div>
@@ -710,9 +713,9 @@
             <div class="priceM">R$ 39,90 <small>/mês</small></div>
             <ul>
               <li><span class="check"></span> Limite mensal: <strong>R$ 400</strong> no preço EVOX</li>
-              <li><span class="check"></span> Prioridade em campanhas e vagas</li>
+              <li><span class="check"></span> Loja EVOX + pedidos</li>
               <li><span class="check"></span> Indique e ganhe (regras locais)</li>
-              <li><span class="check"></span> Painel completo de economia</li>
+              <li><span class="check"></span> Atendimento prioritário</li>
             </ul>
             <a class="btn primary" data-wa-cliente href="#">Assinar Plus</a>
           </div>
@@ -723,8 +726,8 @@
             <div class="priceM">R$ 69,90 <small>/mês</small></div>
             <ul>
               <li><span class="check"></span> Limite mensal: <strong>R$ 600</strong> no preço EVOX</li>
-              <li><span class="check"></span> Atendimento prioritário</li>
-              <li><span class="check"></span> Alertas de reposição e saldo</li>
+              <li><span class="check"></span> Prioridade em suporte</li>
+              <li><span class="check"></span> Alertas de saldo e reposição</li>
               <li><span class="check"></span> Benefícios extras (parcerias)</li>
             </ul>
             <a class="btn" data-wa-cliente href="#">Assinar Pro</a>
@@ -742,33 +745,33 @@
       <div class="container">
         <div class="sectionTitle">
           <h2>Para Farmácias Credenciadas</h2>
-          <p class="lead">EVOX é recorrência. É fluxo diário. É diferenciação total na cidade.</p>
+          <p class="lead">A farmácia cadastra produtos no painel. O cliente pesquisa na loja. O sistema gera pedidos e baixa saldo automaticamente.</p>
         </div>
 
         <div class="grid3">
           <div class="mini">
-            <div class="tag">Benefício</div>
+            <div class="tag">Motor</div>
+            <h3>Painel de produtos</h3>
+            <p>Cadastro rápido (nome, categoria, preço normal e preço EVOX). Ativa/desativa itens e acompanha pedidos.</p>
+          </div>
+          <div class="mini">
+            <div class="tag">Recorrência</div>
             <h3>Recompra previsível</h3>
-            <p>Assinantes ativos compram todo mês. Menos sazonalidade, mais previsibilidade e giro.</p>
+            <p>Assinantes ativos compram todo mês. Mais previsibilidade, giro e tráfego diário na loja.</p>
           </div>
           <div class="mini">
             <div class="tag">Operação</div>
-            <h3>Painel simples</h3>
-            <p>Recebe pedido, separa, valida QR e entrega. Relatórios e auditoria de preço EVOX.</p>
-          </div>
-          <div class="mini">
-            <div class="tag">Marca</div>
-            <h3>Você vira “a farmácia do clube”</h3>
-            <p>Quando a cidade fala em economia, ela fala no EVOX — e na sua loja.</p>
+            <h3>Pedidos organizados</h3>
+            <p>Pedido entra “novo”, você separa, marca “pronto” e entrega com validação (QR/ID).</p>
           </div>
         </div>
 
         <div class="ctaBlock" style="margin-top:14px">
           <div>
-            <h3>Quer credenciar sua farmácia em <span data-city>Sua Cidade</span>?</h3>
+            <h3>Credenciar farmácia em <span data-city></span></h3>
             <p>
-              Estamos selecionando <strong>parceiros estratégicos</strong> (1 por região/bairro, conforme plano local).
-              Receba o pitch completo, metas e modelo de contrato.
+              Estamos selecionando parceiros estratégicos. Você vira o <strong>Centro EVOX</strong> e recebe pedidos pelo sistema,
+              com assinatura trazendo fluxo constante.
             </p>
             <div class="heroActions">
               <a class="btn primary" data-wa-farmacia href="#">Quero credenciar</a>
@@ -776,11 +779,12 @@
             </div>
           </div>
           <div class="mini">
-            <h3 style="margin:0 0 8px">Como o EVOX escala</h3>
+            <h3 style="margin:0 0 8px">Checklist do parceiro</h3>
             <p style="margin:0; color:var(--muted); font-size:13px; line-height:1.6">
-              EVOX é plataforma: assinatura, limite, pagamento e pedido.<br>
-              A operação física é da farmácia credenciada.<br>
-              Modelo leve para expandir cidade por cidade.
+              ✔ Cadastro de produtos no painel<br>
+              ✔ Separação rápida (SLA simples)<br>
+              ✔ Validação de retirada<br>
+              ✔ Transparência de preço EVOX
             </p>
           </div>
         </div>
@@ -792,38 +796,38 @@
       <div class="container">
         <div class="sectionTitle">
           <h2>Dúvidas comuns</h2>
-          <p class="lead">Perguntas que a cidade sempre faz. Respostas objetivas.</p>
+          <p class="lead">Respostas objetivas para evitar ruído e acelerar a adesão.</p>
         </div>
 
         <div class="faq">
           <details>
             <summary>O EVOX é plano de saúde?</summary>
-            <p>Não. O EVOX é um clube de assinatura com limite mensal para compras no preço EVOX. Não substitui seguro/convênio.</p>
+            <p>Não. EVOX é um clube de assinatura com limite mensal para compras no preço EVOX, com retirada em farmácia credenciada.</p>
           </details>
 
           <details>
-            <summary>Posso comprar qualquer medicamento?</summary>
-            <p>Depende do catálogo e das regras sanitárias. Itens que exigem prescrição seguem o fluxo correto na farmácia credenciada.</p>
+            <summary>Como o sistema baixa o saldo?</summary>
+            <p>Quando você finaliza o pedido na Loja EVOX, o sistema calcula o total EVOX e debita automaticamente do seu saldo mensal.</p>
           </details>
 
           <details>
-            <summary>O limite acumula se eu não usar?</summary>
-            <p>No modelo padrão, o limite renova mensalmente e não acumula. Isso mantém o sistema sustentável e previsível.</p>
+            <summary>Quem cadastra os produtos?</summary>
+            <p>A farmácia credenciada (Centro EVOX) cadastra produtos no painel. O cliente apenas pesquisa e compra na loja.</p>
           </details>
 
           <details>
-            <summary>Como é a retirada?</summary>
-            <p>Após o pedido, você recebe um QR Code. A farmácia separa e valida o QR no balcão para entregar.</p>
+            <summary>Se eu não usar o limite, ele acumula?</summary>
+            <p>No modelo padrão, não acumula. Ele renova todo mês com assinatura ativa, mantendo o sistema previsível.</p>
           </details>
 
           <details>
-            <summary>Se eu cancelar, perco o que já paguei?</summary>
-            <p>As regras de cancelamento e reembolso ficam claras nos termos do assinante e podem variar por cidade.</p>
+            <summary>Como retiro na farmácia?</summary>
+            <p>Você recebe confirmação do pedido e retira no parceiro credenciado. A validação pode ser por QR/ID (MVP) e evolui para QR completo.</p>
           </details>
 
           <details>
-            <summary>Como eu sei se estou economizando de verdade?</summary>
-            <p>O app mostra preço normal vs preço EVOX, economia por compra e total do mês (extrato).</p>
+            <summary>Vai ter aplicativo?</summary>
+            <p>Sim. O MVP roda como webapp (Loja EVOX). Depois, evolui para app completo com mais recursos, sem mudar o modelo.</p>
           </details>
         </div>
       </div>
@@ -836,19 +840,19 @@
           <div>
             <h3>Entrar na lista de fundadores</h3>
             <p>
-              Quer ser um dos primeiros em <strong data-city>Sua Cidade</strong>? Entre pelo WhatsApp e peça o link de cadastro.
-              Se você é farmácia, peça o <strong>pacote de credenciamento</strong>.
+              Quer ser um dos primeiros em <strong data-city></strong>? Entre pelo WhatsApp e peça o link de cadastro.
+              Se você é farmácia, peça o pacote de credenciamento.
             </p>
             <div class="heroActions">
               <a class="btn primary" data-wa-cliente href="#">Quero assinar</a>
               <a class="btn" data-wa-farmacia href="#">Sou farmácia</a>
+              <a class="btn link" data-app-url href="#">Abrir Loja EVOX</a>
             </div>
             <p class="fine" style="margin-top:10px">
-              Dica: use essa página como “porta de entrada” (anúncios, panfletos, redes sociais). O WhatsApp fecha.
+              Dica: essa página é o “funil”. A Loja EVOX é o motor. O WhatsApp fecha.
             </p>
           </div>
 
-          <!-- Formulário: por padrão abre o e-mail do visitante (sem backend). -->
           <form id="leadForm">
             <div class="row2">
               <input id="nome" type="text" placeholder="Seu nome" required>
@@ -861,7 +865,7 @@
                 <option>Sou farmácia</option>
                 <option>Parceria / Distribuidora</option>
               </select>
-              <input id="cidade" type="text" placeholder="Cidade" value="Sua Cidade">
+              <input id="cidade" type="text" placeholder="Cidade">
             </div>
             <textarea id="msg" placeholder="Escreva sua dúvida ou objetivo (opcional)"></textarea>
             <button class="btn good" type="submit">Enviar (abre WhatsApp)</button>
@@ -881,7 +885,7 @@
             </div>
             <div class="fine">
               EVOX é uma plataforma de assinatura e organização de pedidos com retirada em parceiros credenciados.
-              A dispensação de itens regulados segue as regras aplicáveis. Esta página é um modelo de lançamento (MVP) para GitHub Pages.
+              Itens regulados seguem regras aplicáveis. Esta página é o site institucional (GitHub Pages).
             </div>
             <div class="fine" style="margin-top:10px">
               © <span id="year"></span> EVOX • Todos os direitos reservados.
@@ -902,10 +906,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // Ano no rodapé
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Form: envia para WhatsApp com mensagem pronta
     const form = document.getElementById("leadForm");
     const toast = document.getElementById("toast");
 
@@ -920,7 +922,7 @@
       const nome = document.getElementById("nome").value.trim();
       const whats = document.getElementById("whats").value.trim();
       const perfil = document.getElementById("perfil").value;
-      const cidade = document.getElementById("cidade").value.trim();
+      const cidade = (document.getElementById("cidade").value.trim()) || CITY_NAME;
       const msg = document.getElementById("msg").value.trim();
 
       const base = `EVOX - Contato (${perfil})\n\nNome: ${nome}\nWhatsApp: ${whats}\nCidade: ${cidade}\n\nMensagem: ${msg || "(sem mensagem)"}\n\nQuero o próximo passo (cadastro/pitch/contrato).`;
