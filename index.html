@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EVOX — Assine. Economize. Evolua.</title>
+  <meta name="description" content="EVOX é um clube de assinaturas que libera poder de compra mensal para comprar com preço EVOX dentro de um limite. Retire na farmácia credenciada e acompanhe sua economia em tempo real." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#0b1020" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#070b17;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.09);
+      --border:rgba(255,255,255,.12);
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.72);
+      --muted2:rgba(234,240,255,.58);
+      --brand:#6ee7ff;
+      --brand2:#a78bfa;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(110,231,255,.22), transparent 60%),
+        radial-gradient(900px 500px at 95% 10%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(1000px 700px at 50% 120%, rgba(52,211,153,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,16,32,.62);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900; letter-spacing:.2px;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(110,231,255,.95), rgba(110,231,255,.15) 55%, transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(167,139,250,.95), rgba(167,139,250,.12) 55%, transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+    }
+    .menu{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .menu a{
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+      border:1px solid transparent;
+    }
+    .menu a:hover{border-color:rgba(255,255,255,.10); background:rgba(255,255,255,.04); color:var(--text)}
+    .cta{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      border-radius:14px; padding:10px 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:700; font-size:13px;
+      box-shadow: 0 12px 26px rgba(0,0,0,.20);
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color:rgba(110,231,255,.35);
+      background: linear-gradient(135deg, rgba(110,231,255,.22), rgba(167,139,250,.16));
+    }
+    .btn.good{
+      border-color:rgba(52,211,153,.35);
+      background: linear-gradient(135deg, rgba(52,211,153,.18), rgba(110,231,255,.12));
+    }
+    .hero{
+      padding:54px 0 10px;
+    }
+    .heroGrid{
+      display:grid; grid-template-columns: 1.08fr .92fr;
+      gap:18px; align-items:stretch;
+    }
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns:1fr; }
+      .menu{display:none}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+    }
+    .heroLeft{padding:28px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:14px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, var(--ok), rgba(52,211,153,.25));
+      box-shadow: 0 0 0 6px rgba(52,211,153,.10);
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-1.3px;
+    }
+    @media (max-width:520px){ h1{font-size:36px} }
+    .sub{
+      margin:0 0 18px;
+      font-size:16px;
+      line-height:1.55;
+      color:var(--muted);
+      max-width: 54ch;
+    }
+    .heroActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .trust{
+      margin-top:18px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      color:var(--muted2); font-size:12px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+    }
+    .ico{
+      width:16px; height:16px; display:inline-block;
+      border-radius:6px;
+      background:rgba(255,255,255,.14);
+    }
+
+    .heroRight{padding:18px}
+    .mock{
+      padding:18px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      height:100%;
+      min-height: 320px;
+      position:relative;
+      overflow:hidden;
+    }
+    .mock::before{
+      content:"";
+      position:absolute; inset:-80px -80px auto auto;
+      width:220px; height:220px;
+      background: radial-gradient(circle at 30% 30%, rgba(110,231,255,.35), transparent 60%);
+      filter: blur(0px);
+      transform: rotate(18deg);
+    }
+    .mockTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding-bottom:12px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .mockTitle{font-weight:800}
+    .chip{
+      font-size:12px; color:rgba(11,16,32,.92);
+      background: linear-gradient(135deg, rgba(110,231,255,.95), rgba(167,139,250,.85));
+      padding:7px 10px; border-radius:999px;
+      font-weight:800;
+    }
+    .mockBody{display:grid; gap:12px; padding-top:14px}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .metric{
+      padding:12px 14px;
+      border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .metric .label{font-size:12px; color:var(--muted2)}
+    .metric .value{font-weight:900; font-size:20px; margin-top:2px}
+    .bar{
+      height:10px; border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block; height:100%;
+      width:62%;
+      background: linear-gradient(90deg, rgba(52,211,153,.65), rgba(110,231,255,.55));
+    }
+    .list{
+      display:grid; gap:10px;
+    }
+    .item{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:12px 14px;
+      border-radius:16px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:13px;
+    }
+    .price{
+      text-align:right;
+      font-size:12px;
+      color:var(--muted2);
+    }
+    .price strong{display:block; color:var(--text); font-size:13px}
+
+    section{padding:38px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:14px;
+    }
+    h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.6px;
+    }
+    .lead{margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:70ch}
+    .grid3{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 980px){ .grid3{grid-template-columns:1fr} }
+    .mini{
+      padding:18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .mini h3{margin:0 0 6px; font-size:15px}
+    .mini p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
+    .tag{
+      display:inline-flex; align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--muted2);
+      font-size:12px;
+      margin-bottom:10px;
+    }
+
+    .plans{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 980px){ .plans{grid-template-columns:1fr} }
+    .plan{
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .plan.featured{
+      border-color: rgba(110,231,255,.32);
+      box-shadow: 0 26px 70px rgba(0,0,0,.34);
+    }
+    .plan .name{font-weight:900; font-size:16px}
+    .plan .desc{margin:6px 0 10px; color:var(--muted); font-size:13px; line-height:1.55}
+    .plan .priceM{font-size:28px; font-weight:900; letter-spacing:-.8px}
+    .plan .priceM small{font-size:12px; color:var(--muted2); font-weight:700}
+    .plan ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+    .plan li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:var(--muted);
+      font-size:13px; line-height:1.45;
+    }
+    .check{
+      width:18px; height:18px; border-radius:7px;
+      background: rgba(52,211,153,.18);
+      border:1px solid rgba(52,211,153,.35);
+      flex:0 0 auto;
+      position:relative;
+    }
+    .check:after{
+      content:"";
+      position:absolute; left:5px; top:4px;
+      width:6px; height:3px;
+      border-left:2px solid rgba(234,240,255,.9);
+      border-bottom:2px solid rgba(234,240,255,.9);
+      transform: rotate(-45deg);
+    }
+    .plan .btn{width:100%; margin-top:14px}
+
+    .how{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    @media (max-width: 980px){ .how{grid-template-columns:1fr} }
+    .steps{display:grid; gap:10px}
+    .step{
+      display:flex; gap:12px;
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .num{
+      width:34px; height:34px; border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(110,231,255,.14);
+      border:1px solid rgba(110,231,255,.28);
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    .step h4{margin:0; font-size:14px}
+    .step p{margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.55}
+
+    .faq{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 980px){ .faq{grid-template-columns:1fr} }
+    details{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding:14px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+      color:var(--text);
+      outline:none;
+    }
+    details p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .ctaBlock{
+      padding:22px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(700px 260px at 15% 30%, rgba(110,231,255,.16), transparent 65%),
+        radial-gradient(700px 260px at 85% 70%, rgba(167,139,250,.14), transparent 65%),
+        rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:12px;
+      align-items:center;
+    }
+    @media (max-width: 980px){ .ctaBlock{grid-template-columns:1fr} }
+    .ctaBlock h3{margin:0; font-size:18px}
+    .ctaBlock p{margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.6}
+    form{
+      display:grid; gap:10px;
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+    .row2{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+    }
+    @media (max-width: 520px){ .row2{grid-template-columns:1fr} }
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      font-family:inherit;
+      font-size:13px;
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{color:rgba(234,240,255,.45)}
+    textarea{min-height:92px; resize:vertical}
+    .fine{font-size:11px; color:rgba(234,240,255,.55); line-height:1.5}
+    .foot{
+      padding:26px 0 40px;
+      color:rgba(234,240,255,.55);
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top: 22px;
+      font-size:12px;
+    }
+    .footGrid{
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:12px;
+      align-items:start;
+    }
+    @media (max-width: 980px){ .footGrid{grid-template-columns:1fr} }
+    .links{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{padding:8px 10px; border-radius:12px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.04)}
+    .links a:hover{background:rgba(255,255,255,.07)}
+    .toast{
+      position:fixed;
+      right:16px; bottom:16px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      display:none;
+      max-width: 360px;
+      z-index: 80;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .toast strong{display:block; margin-bottom:4px}
+  </style>
+</head>
+
+<body>
+  <!-- CONFIGURAÇÕES RÁPIDAS -->
+  <script>
+    // ✅ Troque aqui para o seu WhatsApp (DDI+DDD+numero, sem espaços)
+    const WHATSAPP_NUMBER = "5599999999999"; // exemplo: 5598991234567
+    const CITY_NAME = "Sua Cidade";
+    const PARTNER_PHARMACY = "Farmácia Credenciada EVOX";
+
+    // Mensagens padrão
+    const MSG_CLIENTE = "Quero entrar no EVOX (Fundadores). Me explique os planos e como funciona na minha cidade.";
+    const MSG_FARMACIA = "Quero credenciar minha farmácia como Centro EVOX. Me envie o pitch, metas e contrato.";
+
+    function waLink(msg){
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+    function setCityText(){
+      document.querySelectorAll("[data-city]").forEach(el => el.textContent = CITY_NAME);
+      document.querySelectorAll("[data-pharmacy]").forEach(el => el.textContent = PARTNER_PHARMACY);
+      document.querySelectorAll("[data-wa-cliente]").forEach(el => el.href = waLink(MSG_CLIENTE));
+      document.querySelectorAll("[data-wa-farmacia]").forEach(el => el.href = waLink(MSG_FARMACIA));
+    }
+    document.addEventListener("DOMContentLoaded", setCityText);
+  </script>
+
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true"></span>
+          <span>EVOX</span>
+        </a>
+
+        <nav class="menu" aria-label="Navegação">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#planos">Planos</a>
+          <a href="#farmacia">Para Farmácias</a>
+          <a href="#faq">Dúvidas</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <div class="cta">
+          <a class="btn" data-wa-farmacia href="#">Sou farmácia</a>
+          <a class="btn primary" data-wa-cliente href="#">Quero assinar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="heroGrid">
+          <div class="card heroLeft">
+            <div class="kicker"><span class="dot"></span> Fundadores EVOX em <strong data-city>Sua Cidade</strong> (vagas limitadas)</div>
+
+            <h1>Assine. Economize. Evolua.</h1>
+            <p class="sub">
+              O <strong>EVOX</strong> é um clube de assinatura que libera seu <strong>poder de compra mensal</strong>.
+              Você compra com <strong>preço EVOX</strong> dentro de um limite, acompanha sua economia no app e retira na
+              <strong data-pharmacy>Farmácia Credenciada EVOX</strong>.
+            </p>
+
+            <div class="heroActions">
+              <a class="btn primary" data-wa-cliente href="#">Entrar agora (WhatsApp)</a>
+              <a class="btn" href="#planos">Ver planos</a>
+              <a class="btn good" href="#como-funciona">Como funciona</a>
+            </div>
+
+            <div class="trust" aria-label="Destaques">
+              <span class="pill"><span class="ico"></span> Economia visível no extrato</span>
+              <span class="pill"><span class="ico"></span> Limite renovado todo mês</span>
+              <span class="pill"><span class="ico"></span> Retirada com QR Code</span>
+              <span class="pill"><span class="ico"></span> Sem estoque do EVOX</span>
+            </div>
+          </div>
+
+          <div class="card heroRight">
+            <div class="mock" aria-label="Prévia do app (conceito)">
+              <div class="mockTop">
+                <div class="mockTitle">EVOX • Painel do Cliente</div>
+                <div class="chip">Economia real</div>
+              </div>
+
+              <div class="mockBody">
+                <div class="row">
+                  <div class="metric" style="flex:1">
+                    <div class="label">Saldo do mês</div>
+                    <div class="value">R$ 412,00</div>
+                    <div class="bar" aria-hidden="true"><i></i></div>
+                  </div>
+                  <div class="metric" style="width:190px">
+                    <div class="label">Economia acumulada</div>
+                    <div class="value">R$ 287,40</div>
+                    <div class="label" style="margin-top:6px">Últimos 30 dias</div>
+                  </div>
+                </div>
+
+                <div class="list">
+                  <div class="item">
+                    <div>
+                      <strong>Metformina 850mg</strong><br>
+                      <span style="color:rgba(234,240,255,.58); font-size:12px">Retirar hoje • QR Code</span>
+                    </div>
+                    <div class="price">
+                      normal: <strong>R$ 28,90</strong>
+                      EVOX: <strong>R$ 12,40</strong>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <div>
+                      <strong>Losartana 50mg</strong><br>
+                      <span style="color:rgba(234,240,255,.58); font-size:12px">Separado • Pronto</span>
+                    </div>
+                    <div class="price">
+                      normal: <strong>R$ 22,50</strong>
+                      EVOX: <strong>R$ 10,90</strong>
+                    </div>
+                  </div>
+
+                  <div class="item">
+                    <div>
+                      <strong>Omeprazol 20mg</strong><br>
+                      <span style="color:rgba(234,240,255,.58); font-size:12px">Retirada em 24h</span>
+                    </div>
+                    <div class="price">
+                      normal: <strong>R$ 19,90</strong>
+                      EVOX: <strong>R$ 8,70</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <a class="btn primary" data-wa-cliente href="#" style="margin-top:6px">Quero essa economia</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section>
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>O que o EVOX entrega</h2>
+          <p class="lead">Um sistema simples, previsível e escalável: assinatura + limite mensal + retirada na farmácia credenciada.</p>
+        </div>
+
+        <div class="grid3">
+          <div class="mini">
+            <div class="tag">Para você</div>
+            <h3>Economia mensurável</h3>
+            <p>Você vê preço normal vs preço EVOX, economia por compra e economia acumulada no extrato.</p>
+          </div>
+
+          <div class="mini">
+            <div class="tag">Controle</div>
+            <h3>Limite inteligente</h3>
+            <p>Você sabe exatamente quanto pode comprar no mês. O saldo atualiza a cada pedido, com transparência total.</p>
+          </div>
+
+          <div class="mini">
+            <div class="tag">Praticidade</div>
+            <h3>Retire com QR Code</h3>
+            <p>Compra no app, separa na farmácia, valida o QR Code e leva. Sem confusão, sem demora.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>Como funciona</h2>
+          <p class="lead">Em 5 passos. Direto. Do jeito que tem que ser.</p>
+        </div>
+
+        <div class="how">
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <h4>Cadastro e plano</h4>
+                <p>Você entra no EVOX, valida seu cadastro e escolhe o plano (Start/Plus/Pro).</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <h4>Vê preços e saldo</h4>
+                <p>No app você vê preço normal e preço EVOX, além do seu limite mensal disponível.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <h4>Compra no EVOX</h4>
+                <p>Você escolhe os itens e finaliza. O sistema debita do seu limite e gera o pedido.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div>
+                <h4>Retira na farmácia</h4>
+                <p>A farmácia separa. Você valida o QR Code no balcão e retira.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">5</div>
+              <div>
+                <h4>Extrato de economia</h4>
+                <p>Seu saldo atualiza e você acompanha sua economia em tempo real.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <div class="tag">Mensagem importante</div>
+            <h3 style="margin:0 0 10px">Transparência e regras</h3>
+            <p class="lead" style="margin:0 0 12px">
+              O EVOX é uma <strong>plataforma de assinatura e pedido</strong>. A dispensação/entrega ocorre pela farmácia credenciada,
+              seguindo regras sanitárias e exigências de prescrição quando aplicável.
+            </p>
+            <div class="mini" style="margin-top:10px">
+              <h3 style="margin:0 0 6px">Para quem o EVOX é ideal?</h3>
+              <p>Para quem compra com frequência (medicamentos, itens essenciais) e quer previsibilidade de economia todo mês.</p>
+            </div>
+            <div class="heroActions" style="margin-top:12px">
+              <a class="btn primary" data-wa-cliente href="#">Quero entrar</a>
+              <a class="btn" href="#faq">Tirar dúvidas</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>Planos EVOX</h2>
+          <p class="lead">Você escolhe o nível. O limite renova todo mês. (Ajuste os limites conforme sua estratégia local.)</p>
+        </div>
+
+        <div class="plans">
+          <div class="plan">
+            <div class="name">EVOX Start</div>
+            <div class="desc">Para começar e testar a economia no seu mês.</div>
+            <div class="priceM">R$ 19,90 <small>/mês</small></div>
+            <ul>
+              <li><span class="check"></span> Limite mensal: <strong>R$ 200</strong> no preço EVOX</li>
+              <li><span class="check"></span> Extrato de economia no app</li>
+              <li><span class="check"></span> Retirada com QR Code</li>
+              <li><span class="check"></span> Suporte via WhatsApp</li>
+            </ul>
+            <a class="btn" data-wa-cliente href="#">Assinar Start</a>
+          </div>
+
+          <div class="plan featured">
+            <div class="name">EVOX Plus</div>
+            <div class="desc">O plano que faz sentido para a maioria: limite forte e economia real.</div>
+            <div class="priceM">R$ 39,90 <small>/mês</small></div>
+            <ul>
+              <li><span class="check"></span> Limite mensal: <strong>R$ 400</strong> no preço EVOX</li>
+              <li><span class="check"></span> Prioridade em campanhas e vagas</li>
+              <li><span class="check"></span> Indique e ganhe (regras locais)</li>
+              <li><span class="check"></span> Painel completo de economia</li>
+            </ul>
+            <a class="btn primary" data-wa-cliente href="#">Assinar Plus</a>
+          </div>
+
+          <div class="plan">
+            <div class="name">EVOX Pro</div>
+            <div class="desc">Para quem compra muito no mês e quer o máximo de limite.</div>
+            <div class="priceM">R$ 69,90 <small>/mês</small></div>
+            <ul>
+              <li><span class="check"></span> Limite mensal: <strong>R$ 600</strong> no preço EVOX</li>
+              <li><span class="check"></span> Atendimento prioritário</li>
+              <li><span class="check"></span> Alertas de reposição e saldo</li>
+              <li><span class="check"></span> Benefícios extras (parcerias)</li>
+            </ul>
+            <a class="btn" data-wa-cliente href="#">Assinar Pro</a>
+          </div>
+        </div>
+
+        <p class="fine" style="margin-top:10px">
+          * Valores/limites podem variar por cidade e por regras operacionais da farmácia credenciada.
+        </p>
+      </div>
+    </section>
+
+    <!-- PARA FARMÁCIAS -->
+    <section id="farmacia">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>Para Farmácias Credenciadas</h2>
+          <p class="lead">EVOX é recorrência. É fluxo diário. É diferenciação total na cidade.</p>
+        </div>
+
+        <div class="grid3">
+          <div class="mini">
+            <div class="tag">Benefício</div>
+            <h3>Recompra previsível</h3>
+            <p>Assinantes ativos compram todo mês. Menos sazonalidade, mais previsibilidade e giro.</p>
+          </div>
+          <div class="mini">
+            <div class="tag">Operação</div>
+            <h3>Painel simples</h3>
+            <p>Recebe pedido, separa, valida QR e entrega. Relatórios e auditoria de preço EVOX.</p>
+          </div>
+          <div class="mini">
+            <div class="tag">Marca</div>
+            <h3>Você vira “a farmácia do clube”</h3>
+            <p>Quando a cidade fala em economia, ela fala no EVOX — e na sua loja.</p>
+          </div>
+        </div>
+
+        <div class="ctaBlock" style="margin-top:14px">
+          <div>
+            <h3>Quer credenciar sua farmácia em <span data-city>Sua Cidade</span>?</h3>
+            <p>
+              Estamos selecionando <strong>parceiros estratégicos</strong> (1 por região/bairro, conforme plano local).
+              Receba o pitch completo, metas e modelo de contrato.
+            </p>
+            <div class="heroActions">
+              <a class="btn primary" data-wa-farmacia href="#">Quero credenciar</a>
+              <a class="btn" href="#contato">Falar com o EVOX</a>
+            </div>
+          </div>
+          <div class="mini">
+            <h3 style="margin:0 0 8px">Como o EVOX escala</h3>
+            <p style="margin:0; color:var(--muted); font-size:13px; line-height:1.6">
+              EVOX é plataforma: assinatura, limite, pagamento e pedido.<br>
+              A operação física é da farmácia credenciada.<br>
+              Modelo leve para expandir cidade por cidade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>Dúvidas comuns</h2>
+          <p class="lead">Perguntas que a cidade sempre faz. Respostas objetivas.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>O EVOX é plano de saúde?</summary>
+            <p>Não. O EVOX é um clube de assinatura com limite mensal para compras no preço EVOX. Não substitui seguro/convênio.</p>
+          </details>
+
+          <details>
+            <summary>Posso comprar qualquer medicamento?</summary>
+            <p>Depende do catálogo e das regras sanitárias. Itens que exigem prescrição seguem o fluxo correto na farmácia credenciada.</p>
+          </details>
+
+          <details>
+            <summary>O limite acumula se eu não usar?</summary>
+            <p>No modelo padrão, o limite renova mensalmente e não acumula. Isso mantém o sistema sustentável e previsível.</p>
+          </details>
+
+          <details>
+            <summary>Como é a retirada?</summary>
+            <p>Após o pedido, você recebe um QR Code. A farmácia separa e valida o QR no balcão para entregar.</p>
+          </details>
+
+          <details>
+            <summary>Se eu cancelar, perco o que já paguei?</summary>
+            <p>As regras de cancelamento e reembolso ficam claras nos termos do assinante e podem variar por cidade.</p>
+          </details>
+
+          <details>
+            <summary>Como eu sei se estou economizando de verdade?</summary>
+            <p>O app mostra preço normal vs preço EVOX, economia por compra e total do mês (extrato).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="ctaBlock">
+          <div>
+            <h3>Entrar na lista de fundadores</h3>
+            <p>
+              Quer ser um dos primeiros em <strong data-city>Sua Cidade</strong>? Entre pelo WhatsApp e peça o link de cadastro.
+              Se você é farmácia, peça o <strong>pacote de credenciamento</strong>.
+            </p>
+            <div class="heroActions">
+              <a class="btn primary" data-wa-cliente href="#">Quero assinar</a>
+              <a class="btn" data-wa-farmacia href="#">Sou farmácia</a>
+            </div>
+            <p class="fine" style="margin-top:10px">
+              Dica: use essa página como “porta de entrada” (anúncios, panfletos, redes sociais). O WhatsApp fecha.
+            </p>
+          </div>
+
+          <!-- Formulário: por padrão abre o e-mail do visitante (sem backend). -->
+          <form id="leadForm">
+            <div class="row2">
+              <input id="nome" type="text" placeholder="Seu nome" required>
+              <input id="whats" type="tel" placeholder="WhatsApp (DDD + número)" required>
+            </div>
+            <div class="row2">
+              <select id="perfil" required>
+                <option value="" selected disabled>Sou…</option>
+                <option>Quero assinar</option>
+                <option>Sou farmácia</option>
+                <option>Parceria / Distribuidora</option>
+              </select>
+              <input id="cidade" type="text" placeholder="Cidade" value="Sua Cidade">
+            </div>
+            <textarea id="msg" placeholder="Escreva sua dúvida ou objetivo (opcional)"></textarea>
+            <button class="btn good" type="submit">Enviar (abre WhatsApp)</button>
+            <div class="fine">Ao enviar, você será direcionado para o WhatsApp do EVOX com sua mensagem pronta.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <footer class="foot">
+        <div class="footGrid">
+          <div>
+            <div class="brand" style="margin-bottom:8px">
+              <span class="logo" aria-hidden="true"></span>
+              <span>EVOX</span>
+            </div>
+            <div class="fine">
+              EVOX é uma plataforma de assinatura e organização de pedidos com retirada em parceiros credenciados.
+              A dispensação de itens regulados segue as regras aplicáveis. Esta página é um modelo de lançamento (MVP) para GitHub Pages.
+            </div>
+            <div class="fine" style="margin-top:10px">
+              © <span id="year"></span> EVOX • Todos os direitos reservados.
+            </div>
+          </div>
+
+          <div class="links" aria-label="Links rápidos">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#planos">Planos</a>
+            <a href="#farmacia">Para farmácias</a>
+            <a data-wa-cliente href="#">WhatsApp</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Ano no rodapé
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Form: envia para WhatsApp com mensagem pronta
+    const form = document.getElementById("leadForm");
+    const toast = document.getElementById("toast");
+
+    function showToast(title, text){
+      toast.innerHTML = `<strong>${title}</strong>${text}`;
+      toast.style.display = "block";
+      setTimeout(()=> toast.style.display="none", 4200);
+    }
+
+    form.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const whats = document.getElementById("whats").value.trim();
+      const perfil = document.getElementById("perfil").value;
+      const cidade = document.getElementById("cidade").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+
+      const base = `EVOX - Contato (${perfil})\n\nNome: ${nome}\nWhatsApp: ${whats}\nCidade: ${cidade}\n\nMensagem: ${msg || "(sem mensagem)"}\n\nQuero o próximo passo (cadastro/pitch/contrato).`;
+      const url = waLink(base);
+
+      showToast("Abrindo WhatsApp…", "Sua mensagem foi preparada.");
+      setTimeout(()=> window.open(url, "_blank"), 250);
+      form.reset();
+      document.getElementById("cidade").value = CITY_NAME;
+    });
+  </script>
+</body>
+</html>
